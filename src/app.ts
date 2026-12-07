@@ -1,7 +1,8 @@
 import express from 'express';
+import logger from '@ptibv/generic-logger';
 
 // business logic classes
-import * as process from 'process';
+import { appConfig } from './appConfig';
 import Workdays from './Workdays';
 import DiskCache from './DiskCache';
 import Config from './Config';
@@ -17,9 +18,9 @@ app.use(express.json());
 initializeSwagger(app);
 
 // Setup the application
-const cache = new DiskCache(process.env.CACHE_DIR);
+const cache = new DiskCache(appConfig.cacheDir);
 const workdays = new Workdays(cache);
-const config = new Config(cache, workdays, process.env.CONFIG_DIR);
+const config = new Config(cache, workdays, appConfig.configDir);
 
 // regenerates all the configs and puts then in memory
 // and on disk if the config has changed
@@ -31,6 +32,8 @@ handleFailures(app);
 
 // start the application
 app.listen(8181, (): void => {
-  // eslint-disable-next-line no-console
-  console.log('listening for requests');
+  logger.info('listening for requests');
 });
+
+// node is PID 1 in the image, where a signal without a handler is ignored
+['SIGTERM', 'SIGINT'].forEach((signal) => process.on(signal, () => process.exit(0)));

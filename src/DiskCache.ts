@@ -1,4 +1,5 @@
 import fs from 'fs';
+import logger from '@ptibv/generic-logger';
 import path from 'path';
 import ConfigInterface from 'interfaces/ConfigInterface';
 import CacheInterface from './interfaces/CacheInterface';
@@ -22,8 +23,7 @@ class DiskCache extends IOBase {
 
       return json;
     } catch (e) {
-      // eslint-disable-next-line no-console
-      console.error(e);
+      logger.error(e);
       throw new CacheNotFoundError(`No cache found for ${ref}`);
     }
   }

@@ -2,6 +2,7 @@ import {
   Express, NextFunction, Request, Response,
 } from 'express';
 import { ValidationError } from 'joi';
+import logger from '@ptibv/generic-logger';
 import ClientError from '../errors/ClientError';
 
 const handleFailures = (app: Express) => {
@@ -16,18 +17,14 @@ const handleFailures = (app: Express) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
     if ((<ValidationError>err)?.isJoi || (<ClientError>err)?.isClient) {
-      // eslint-disable-next-line no-console
-      console.info(`The following error occured: ${err.message}`);
+      logger.info(`The following error occured: ${err.message}`);
       res.status(500).json({
         status: 'FAILED',
         error: err.message,
       });
       return;
     }
-    // eslint-disable-next-line no-console
-    console.error(err.stack);
-    // eslint-disable-next-line no-console
-    console.log(err);
+    logger.error(err);
     res.status(500).json({
       status: 'FAILED',
       error: 'Er is iets misgegaan',

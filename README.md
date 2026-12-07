@@ -3,8 +3,30 @@
 ## Introduction
 Application that allows you to define a configuration for specific usecases for the workday calculcator
 
+# Installation
+Use Node 26 (`nvm use` picks it up from `.nvmrc`) and pnpm; the exact pnpm version is pinned in `packageManager` in
+`package.json` and the pnpm settings live in `pnpm-workspace.yaml`.
+
+```
+$ pnpm install
+$ pnpm run start:local
+```
+
+# Configuration
+The configuration comes from environment variables. They are defined in `src/appConfig.ts`, which is the only place
+that reads them.
+
+| Variable | Required | Secret | Default | Meaning |
+|---|---|---|---|---|
+| `CONFIG_DIR` | no | no | `/config` | Directory with one `<ref>.json` workday configuration per reference |
+| `CACHE_DIR` | no | no | `/cache` | Directory the generated cache files are written to; has to be writable |
+
+`LOG_LEVEL`, `LOG_TRANSFORMER` and `NODE_ENV` are read by the libraries. The application listens on port 8181.
+
+The workday configurations themselves (see `config.example/nl.json`) stay files in `CONFIG_DIR`.
+
 # Startup actions
-On startup the application will try to find all the json configuration files from the .config directory and try to generate a cache file for it.
+On startup the application will try to find all the json configuration files from the `CONFIG_DIR` directory and try to generate a cache file for it.
 
 # API documentation
 ## GetConfig
