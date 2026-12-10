@@ -1,5 +1,8 @@
+.git/
 node_modules/
 dist/
 config/
 cache/
 coverage/
+**/*.md
+**/*.MD

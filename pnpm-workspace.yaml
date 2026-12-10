@@ -1,0 +1,9 @@
+# pnpm 11+ reads its settings from this file; .npmrc is only used for the registry and auth.
+
+# Our own packages are often used minutes after publishing
+minimumReleaseAgeExclude:
+  - "@ptibv/*"
+
+overrides:
+  # simple-update-notifier pins semver ~7.0.0, which has the ReDoS advisory; 7.5.2+ has the fix.
+  "simple-update-notifier>semver": ^7.5.2

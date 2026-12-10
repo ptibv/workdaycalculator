@@ -1,5 +1,6 @@
 import path from 'path';
 import fs from 'fs';
+import logger from '@ptibv/generic-logger';
 
 class IOBase {
   protected baseDir: string;
@@ -24,8 +25,7 @@ class IOBase {
 
       return true;
     } catch (e) {
-      // eslint-disable-next-line no-console -- Logging that base dir is not writable
-      console.info(`Directory "${this.baseDir}" is not writable`);
+      logger.info(`Directory "${this.baseDir}" is not writable`);
     }
     return false;
   }
